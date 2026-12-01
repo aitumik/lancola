@@ -10,7 +10,7 @@
 | 0, 2, 4, 12-15, 25-27 | ADC2: analog stops working when Wi-Fi is on |
 | 0, 2, 5, 12, 15 | Boot-mode pins: avoid things that pull them high/low at power-up |
 | 6-11 | Used by the flash chip: never use |
-| 21 (SDA), 22 (SCL) | I2C (LCD) |
+| 21 (SDA), 22 (SCL) | I2C (LCD, OLED) |
 
 Logic is 3.3V. Modules that output 5V (HC-SR04 ECHO) need a voltage divider.
 
@@ -31,6 +31,7 @@ To use several parts at once, pick free pins and pass them in.
 | DHT11 | 4 |
 | Transistor base | 25 (through 1k) |
 | LCD 1602 | SDA 21, SCL 22 |
+| SH1106 OLED | SDA 21, SCL 22 |
 | 7-segment | a 13, b 14, c 27, d 26, e 25, f 33, g 32, dp 23 |
 | 4-digit tube | segments as above + D1 4, D2 16, D3 17, D4 18 |
 | IR receiver | 19 |

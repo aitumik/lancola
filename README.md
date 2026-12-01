@@ -25,6 +25,7 @@ More options, including Thonny without internet: [docs/getting-started.md](docs/
 | Driver | Part | Import | Docs |
 |---|---|---|---|
 | lcd1602 | 16x2 I2C LCD | `from lcd1602 import LCD` | [docs](docs/lcd1602.md) |
+| sh1106 | 1.3" 128x64 I2C OLED | `from sh1106 import SH1106` | [docs](docs/sh1106.md) |
 | sevenseg | 7-segment display, 1 or 4 digits | `from sevenseg import SevenSeg` | [docs](docs/sevenseg.md) |
 | ir_nec | IR receiver + remote | `from ir_nec import IR` | [docs](docs/ir_nec.md) |
 | hcsr04 | Ultrasonic distance sensor | `from hcsr04 import HCSR04` | [docs](docs/hcsr04.md) |
