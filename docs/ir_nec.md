@@ -35,9 +35,9 @@ ir.on_press(pressed)
 
 | Method | What it does |
 |---|---|
-| `IR(pin=19, timer=0)` | Start listening (uses a pin interrupt and a hardware timer) |
+| `IR(pin=19, timer=0, keys=KEYS)` | Start listening (uses a pin interrupt and a hardware timer) |
 | `read(repeat=False)` | Newest command code (0-255), or None. Each press once |
-| `read_key(repeat=False)` | Same, as a name from `KEYS` |
+| `read_key(repeat=False)` | Same, as a name from `keys` (the kit's `KEYS` by default) |
 | `on_press(func)` | Call `func(code)` per message; `REPEAT` (-1) while a key is held |
 | `stop()` | Stop listening |
 | `last` / `address` | Last command and remote address |
@@ -53,6 +53,19 @@ receiver can check the command arrived correctly.
 
 The pin interrupt only records the time of each edge. A timer then decodes
 the message 80 ms later, outside the interrupt.
+
+## Velxio's simulated remote
+
+Velxio uses the 21-key Wokwi IR handset, whose command codes differ from the
+kit remote. Pass `VELXIO_KEYS` to switch without changing your code:
+
+```python
+from ir_nec import IR, VELXIO_KEYS
+
+ir = IR(19, keys=VELXIO_KEYS)
+```
+
+Then `read_key()` returns names such as `"POWER"`, `"PLAY"`, `"NEXT"` and `"5"`.
 
 ## A different remote
 

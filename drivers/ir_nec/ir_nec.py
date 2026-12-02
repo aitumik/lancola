@@ -13,6 +13,18 @@ KEYS = {
     0x42: "*", 0x52: "0", 0x4A: "#",
 }
 
+# Key codes for Velxio's simulated IR remote (the 21-key Wokwi handset).
+# Use it with IR(..., keys=VELXIO_KEYS) to run the same code in the simulator.
+VELXIO_KEYS = {
+    0xA2: "POWER", 0xE2: "MENU", 0x22: "TEST",
+    0x02: "PLUS", 0x98: "MINUS", 0xC2: "BACK",
+    0xE0: "PREV", 0xA8: "PLAY", 0x90: "NEXT",
+    0xB0: "C",
+    0x68: "0", 0x30: "1", 0x18: "2",
+    0x7A: "3", 0x10: "4", 0x38: "5",
+    0x5A: "6", 0x42: "7", 0x4A: "8", 0x52: "9",
+}
+
 REPEAT = -1  # code reported while a key is held down
 
 
@@ -31,8 +43,9 @@ class IR:
     Holding a key sends a short "repeat" message instead: 9 ms pulse, 2.25 ms gap.
     """
 
-    def __init__(self, pin=19, timer=0):
+    def __init__(self, pin=19, timer=0, keys=None):
         self.pin = Pin(pin, Pin.IN)
+        self.keys = KEYS if keys is None else keys
         self.times = array("i", [0] * 70)
         self.edges = 0
         self.timer = Timer(timer)
@@ -102,7 +115,7 @@ class IR:
         code = self.read(repeat)
         if code is None:
             return None
-        return KEYS.get(code, "unknown 0x{:02X}".format(code))
+        return self.keys.get(code, "unknown 0x{:02X}".format(code))
 
     def on_press(self, func):
         """Call func(code) every time a message arrives (REPEAT while held)."""
