@@ -41,6 +41,14 @@ TCL_KEYS = {
     0xAC: "5", 0x6C: "6", 0xEC: "7", 0x1C: "8", 0x9C: "9",
 }
 
+# Key codes for the Jortan 300W solar flood lamp remote (NEC, address 0x01).
+# Use it with IR(..., keys=JORTAN_KEYS). Work in progress.
+JORTAN_KEYS = {
+    0x0B: "ON", 0x07: "ON2", 0x09: "OFF",
+    0x40: "MODE1", 0x44: "MODE2", 0x48: "MODE3",
+    0x01: "A", 0x04: "C", 0x05: "D", 0x0F: "N",
+}
+
 REPEAT = -1  # code reported while a key is held down
 
 

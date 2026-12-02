@@ -80,6 +80,17 @@ ir = IR(19, keys=TCL_KEYS)
 
 Then `read_key()` returns names such as `"POWER"`, `"OK"`, `"NETFLIX"` and `"5"`.
 
+## Jortan solar flood lamp remote
+
+`JORTAN_KEYS` has the codes for the Jortan 300W solar flood lamp remote
+(NEC, address 0x01). Work in progress:
+
+```python
+from ir_nec import IR, JORTAN_KEYS
+
+ir = IR(19, keys=JORTAN_KEYS)
+```
+
 ## A different remote
 
 Run `examples/ir_nec_demo.py`, press each key and add the printed codes
