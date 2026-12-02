@@ -67,6 +67,19 @@ ir = IR(19, keys=VELXIO_KEYS)
 
 Then `read_key()` returns names such as `"POWER"`, `"PLAY"`, `"NEXT"` and `"5"`.
 
+## TCL TV remote
+
+`TCL_KEYS` has the codes for a TCL TV remote, including navigation,
+volume/channel, media, number and colour keys:
+
+```python
+from ir_nec import IR, TCL_KEYS
+
+ir = IR(19, keys=TCL_KEYS)
+```
+
+Then `read_key()` returns names such as `"POWER"`, `"OK"`, `"NETFLIX"` and `"5"`.
+
 ## A different remote
 
 Run `examples/ir_nec_demo.py`, press each key and add the printed codes
